@@ -1,0 +1,38 @@
+---
+layout: default
+title: Agenda una reunión con Jesús | ParalelVR
+description: Elige un horario para conversar sobre tu activación con ParalelVR.
+permalink: /agenda/
+---
+<style>
+#agenda{padding:clamp(50px,8vw,110px) 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+#agenda h1{font-size:clamp(38px,5vw,74px);line-height:1.06;letter-spacing:-.05em;margin:18px 0}
+#agenda p{line-height:1.55;max-width:48ch}
+#agenda .panel-ag{background:#121c2c;border:1px solid #344355;border-radius:24px;padding:clamp(20px,3vw,40px);color:white}
+#agenda h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+#agenda input,#agenda button{font:inherit;padding:13px 16px;border:1px solid #526275;background:#0b1320;color:white;border-radius:12px;width:100%;margin:5px 0 12px;box-sizing:border-box}
+#agenda button{cursor:pointer;font-weight:650}
+#agenda button:hover,#agenda button[aria-pressed=true],#agenda button[type=submit]{background:#7df6de;color:#071921}
+#agenda button:disabled{opacity:.6;cursor:wait}
+#agenda small{display:block;color:#bdccde;line-height:1.5;margin:10px 0}
+#agenda a:not(.button){color:#7df6de;text-decoration:underline}
+#agenda [hidden]{display:none!important}
+@media(max-width:800px){#agenda{grid-template-columns:1fr;gap:26px}}
+</style>
+<section class="container" id="agenda">
+<div><p class="eyebrow">ParalelVR · Reuniones</p><h1>Hablemos de<br><span class="accent">tu evento.</span></h1>
+<p>Cuéntale a Jesús qué quieres que viva el público. Juntos podrán elegir un juego del catálogo o explorar una idea a medida.</p>
+<p><strong>30 minutos · Hora de Lima, Perú</strong><br>Coordinamos el medio de la reunión por WhatsApp.</p>
+<a href="/catalogo.html">Explorar el catálogo ↗</a></div>
+<div class="panel-ag"><h2 id="ag-title">Elige un horario</h2>
+<p id="ag-status" role="status">Consultando disponibilidad…</p>
+<div id="ag-list"></div>
+<form id="ag-form" hidden>
+<label>Tu nombre<input name="nombre" autocomplete="name" required minlength="2" maxlength="70" pattern=".*\S.*\S.*"></label>
+<label>WhatsApp con código de país<input type="tel" name="telefono" autocomplete="tel" placeholder="+51 912 345 678" required maxlength="22"></label>
+<label>¿Qué te interesa? (opcional)<input name="tema" maxlength="140" placeholder="Ej. una trivia para una feria"></label>
+<small>ParalelVR guardará estos datos en Firebase para coordinar tu reunión. Puedes pedir cambios o la eliminación de tus datos por WhatsApp. Esta reserva corresponde solo a la reunión.</small>
+<button type="submit">Reservar reunión</button></form>
+<a id="ag-cal" hidden>Agregar a mi calendario ↓</a>
+<p><a id="ag-chat" href="https://wa.me/51912576685?text=Hola%20ParalelVR%2C%20quisiera%20coordinar%20una%20reuni%C3%B3n.">Consultar por WhatsApp ↗</a></p></div></section>
+<script src="/agenda/reservar.js" defer></script>
