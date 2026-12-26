@@ -16,3 +16,25 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.pv-intro{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding-block:36px}
+.pv-intro h1{font-size:clamp(2.1rem,4.6vw,4.6rem);line-height:1.02;letter-spacing:-.05em;margin:16px 0}
+.pv-intro h1 span{display:block}
+.pv-intro p:not(.eyebrow),.pv-incl,.pv-extra p{font:1.12rem/1.55 var(--body);color:#dae3ef;max-width:84ch;margin:14px 0}
+.pv-intro .pv-note{font-size:1rem!important;color:var(--muted)!important}
+.pv-intro img{width:100%;height:clamp(310px,30vw,420px);object-fit:cover;object-position:50% 38%;border-radius:26px}
+.pv-compare h2,#explorar h2,.pv-extra h2{font-size:clamp(1.45rem,2.5vw,2.3rem);margin:0 0 20px}
+.pv-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pv-pack{--pv:var(--cyan);display:flex;flex-direction:column;gap:10px;padding:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--pv) 10%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}
+.pv-pack.motion{--pv:var(--lime)}.pv-pack.vr{--pv:var(--purple)}
+.pv-pack:hover,.pv-pack:focus-visible{border-color:var(--pv)}
+.pv-pack strong{font:800 1.2rem var(--font);color:var(--pv)}.pv-pack strong span{float:right}
+.pv-pack>span,.pv-pack small{color:#cdd7e7;font:1rem/1.4 var(--body)}
+.pv-pack small{font-size:.88rem}.pv-pack b{margin-top:auto;font:800 1.2rem var(--font)}
+.pv-incl{max-width:none;font-size:1rem}
+#explorar,.game-card{scroll-margin-top:100px}
+.pv-goals{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pv-goals button{font:600 .94rem var(--body);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white;cursor:pointer}
+.pv-goals button[aria-pressed=true]{color:var(--bg);background:var(--cyan)}
+.pv-extra{padding:30px;background:var(--panel);border-radius:24px}.pv-extra a{color:var(--cyan);text-decoration:underline}
+@media(max-width:740px){.pv-intro,.pv-packs{grid-template-columns:1fr;gap:12px}.pv-intro{padding-block:20px}.pv-intro img{height:175px}.pv-pack{padding:17px;gap:6px}.pv-intro p:not(.eyebrow),.pv-extra p{font-size:1rem}.pv-extra{padding:20px}}

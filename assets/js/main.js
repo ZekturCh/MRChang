@@ -15,10 +15,14 @@ const cards = Array.from(document.querySelectorAll('[data-category]'));
 const filters = Array.from(document.querySelectorAll('[data-filter]'));
 const search = document.getElementById('buscar-juego');
 let category = ['touch', 'motion', 'vr'].includes(params.get('formato')) ? params.get('formato') : 'all';
+let goal='all';
+const goals=[...document.querySelectorAll('[data-goal]')];
+const fold=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filterCards() {
+  goals.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goal===goal)));
   const query = search ? search.value.trim().toLocaleLowerCase('es') : '';
   let count = 0;
-  cards.forEach(card => { const visible = (category === 'all' || card.dataset.category === category) && card.textContent.toLocaleLowerCase('es').includes(query); card.hidden = !visible; if (visible) count++; });
+  cards.forEach(card => { const visible = (category === 'all' || card.dataset.category === category) && (goal==='all'||card.dataset.goals.split(' ').includes(goal)) && fold(card.textContent+' '+({touch:'pantalla táctil',motion:'motion tracking movimiento sin mandos',vr:'realidad virtual visor'})[card.dataset.category]).includes(fold(query)); card.hidden = !visible; if (visible) count++; });
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
   const countNode = document.getElementById('resultados');
   if (countNode) countNode.textContent = count + (count === 1 ? ' experiencia disponible en el catálogo' : ' experiencias disponibles en el catálogo');
@@ -27,6 +31,12 @@ function filterCards() {
 }
 filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.filter; filterCards(); }));
 if (search) search.addEventListener('input', filterCards);
+goals.forEach(b=>b.addEventListener('click',()=>{goal=b.dataset.goal;filterCards()}));
+document.querySelectorAll('[data-pack]').forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();category=a.dataset.pack;goal='all';search.value='';filterCards();
+ document.getElementById('explorar').scrollIntoView();
+}));
 if (filters.length) filterCards();
 const form = document.getElementById('cotizacion');
 if (form) {
