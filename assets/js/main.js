@@ -44,14 +44,16 @@ if (form) {
   const agency = form.elements.namedItem('tipo');
   const quoteTitle = document.getElementById('quote-title');
   const quoteDetail = document.getElementById('quote-detail');
-  const packages = { touch: { price: 'S/ 1,500', label: 'Touch', note: 'Un día, hasta 8 horas.' }, motion: { price: 'S/ 1,900', label: 'Movimiento', note: 'Configuración básica; duración y montaje por confirmar.' }, vr: { price: 'S/ 2,500', label: 'VR', note: 'Configuración base; duración y montaje por confirmar.' } };
+  const packages = { touch: { price: 'S/ 1,500', label: 'Touch', note: 'Pantalla de 55 pulgadas y movilidad en zona de cobertura de Lima. Hasta 4 horas con operador o hasta 8 horas sin operador. Día adicional de pantalla S/ 650. Internet en vivo aparte si no lo proporciona el cliente.' }, motion: { price: 'S/ 1,900', label: 'Movimiento', note: 'Configuración básica; duración y montaje por confirmar.' }, vr: { price: 'S/ 2,500', label: 'VR', note: 'Configuración base; duración y montaje por confirmar.' } };
   function updateQuote() {
     const selected = game.selectedOptions[0];
     const pack = selected && packages[selected.dataset.format];
+    const mode=document.getElementById('modo-touch');
+    if(mode)mode.hidden=selected?.dataset.format!=='touch';
     if (!pack) { quoteTitle.textContent = 'Elige una experiencia'; quoteDetail.textContent = 'Puedes consultar disponibilidad directamente por WhatsApp.'; return; }
     if (selected.value === 'luces-led') { quoteTitle.textContent = 'Instalación LED · Cotización por alcance'; quoteDetail.textContent = 'Definimos luces, espacio, montaje y operación según tu activación.'; return; }
     quoteTitle.textContent = pack.label + ' · Paquete base ' + pack.price;
-    quoteDetail.textContent = 'Juego existente, personalización visual acotada, equipos, pantalla y operador. ' + pack.note + ' Confirmamos alcance, logística y disponibilidad antes de reservar.';
+    quoteDetail.textContent = 'Juego de catálogo, adaptación visual, equipos y pantalla. ' + (selected.dataset.format==='touch'?'':'Incluye operador. ') + pack.note + ' Confirmamos alcance, logística y disponibilidad antes de reservar.';
   }
   const requested = params.get('juego');
   if (requested && Array.from(game.options).some(option => option.value === requested)) game.value = requested;
@@ -68,7 +70,7 @@ if (form) {
     const selectedDate = date.value;
     const readableDate = selectedDate ? selectedDate.split('-').reverse().join('/') : 'Por confirmar';
     const city = form.elements.namedItem('ciudad').value.trim() || 'Por confirmar';
-    const text = ['Hola ParalelVR, quiero consultar disponibilidad y cotización.', 'Experiencia: ' + selected.textContent, 'Fecha: ' + readableDate, 'Ciudad: ' + city, 'Cliente: ' + agency.value, quoteTitle.textContent, 'Quiero confirmar personalización, montaje y precio final para reservar.'].join('\n');
+    const text = ['Hola ParalelVR, quiero consultar disponibilidad y cotización.', 'Experiencia: ' + selected.textContent, 'Fecha: ' + readableDate, 'Ciudad: ' + city, 'Cliente: ' + agency.value, quoteTitle.textContent, ...(selected.dataset.format==='touch'&&form.elements.modalidad?['Modalidad Touch: '+form.elements.modalidad.value]:[]), 'Quiero confirmar personalización, montaje y precio final para reservar.'].join('\n');
     requestLink.href = 'https://wa.me/51912576685?text=' + encodeURIComponent(text);
   }
   form.addEventListener('input', updateMessage);
