@@ -11,7 +11,7 @@ permalink: /eventos/
 <div id="pv-event"><div class="step">Juegos para eventos <small id="step">1 de 3</small></div>
 <section><h1>¿Qué buscas para <em>tu evento?</em></h1><p>Elige entre pantallas táctiles, juegos con movimiento y realidad virtual. Envíanos los detalles por WhatsApp.</p>
 <button id="catalog"><b>→</b>Un juego de catálogo<small>Elige un juego listo y adapta los gráficos a tu marca. Ideal si tienes poco tiempo.</small></button>
-<button id="custom"><b>→</b>Un juego a medida<small>¿Tienes una idea o una mecánica propia? Jesús la revisará contigo.</small></button>
+<button id="custom"><b>→</b>Un juego a medida<small>¿Tienes una idea o una mecánica propia? La revisaremos contigo.</small></button>
 <button id="help"><b>→</b>Necesito orientación<small>Cuéntanos qué quieres lograr y te ayudamos a elegir.</small></button></section>
 <section hidden><button class="back" id="back">← Cambiar opción</button><h1 id="title"></h1>
 <form><label id="typ">Tipo de experiencia<select id="type"><option>Por definir</option><option>Touch · Pantalla táctil</option><option>Motion · Movimiento corporal</option><option>VR · Realidad virtual</option></select></label>
@@ -22,14 +22,14 @@ permalink: /eventos/
 <label>¿Qué necesitas en el evento?<select id="service"><option>Por definir</option><option>Juego, equipos y personal</option><option>Juego y equipos</option><option>Solo el juego</option></select></label>
 <small>Puedes dejar en blanco lo que aún no sepas.</small><button class="go">Revisar mi consulta →</button></form></section>
 <section hidden><button class="back" id="edit">← Editar datos</button><h1>Tu consulta</h1><p id="preview"></p><button id="send" class="go">Abrir WhatsApp →</button><p>Para que recibamos tu consulta, pulsa Enviar en WhatsApp. No se genera una reserva ni una cotización automática.</p></section>
-<div class="end"><small><a href="/catalogo.html">Ver juegos de catálogo</a><br>¿Prefieres escribir directamente? <a href="https://wa.me/51912576685?text=Hola%2C%20quiero%20hablar%20con%20Jes%C3%BAs">Hablar con Jesús</a></small></div></div>
+<div class="end"><small><a href="/catalogo.html">Ver juegos de catálogo</a><br>¿Prefieres escribir directamente? <a href="https://wa.me/51912576685?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor">Hablar con un asesor</a></small></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),go=n=>{document.querySelectorAll('#pv-event section').forEach((x,i)=>x.hidden=n!==i);$('step').textContent=(n+1)+' de 3';scrollTo(0,0)};
 let route;for(let [id,label] of Object.entries({catalog:'Catálogo',custom:'A medida',help:'Orientación'}))$(id).onclick=()=>{route=label;$('title').textContent=label;$('ideaLabel').hidden=id==='catalog';go(1)};
 $('back').onclick=()=>go(0);$('edit').onclick=()=>go(1);
 const val=k=>$(k).value.trim()||'Por definir';
-document.querySelector('#pv-event form').onsubmit=e=>{e.preventDefault();$('preview').textContent=['Hola, ParalelVR 👋','Consulta: '+route,'Experiencia: '+val('type'),...($('ideaLabel').hidden?[]:['Idea: '+val('idea')]),'Fecha y horario: '+val('when'),'Lugar: '+val('where'),'Nombre y empresa: '+val('who'),'Servicio: '+val('service'),route==='Catálogo'?'Me gustaría conocer los juegos disponibles.':'Quisiera que Jesús me oriente.'].join('\n');go(2)};
+document.querySelector('#pv-event form').onsubmit=e=>{e.preventDefault();$('preview').textContent=['Hola, ParalelVR 👋','Consulta: '+route,'Experiencia: '+val('type'),...($('ideaLabel').hidden?[]:['Idea: '+val('idea')]),'Fecha y horario: '+val('when'),'Lugar: '+val('where'),'Nombre y empresa: '+val('who'),'Servicio: '+val('service'),route==='Catálogo'?'Me gustaría conocer los juegos disponibles.':'Quisiera recibir orientación.'].join('\n');go(2)};
 $('send').onclick=()=>location.href='https://wa.me/51912576685?text='+encodeURIComponent($('preview').textContent)
 })();
 </script>

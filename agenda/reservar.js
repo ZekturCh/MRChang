@@ -31,11 +31,11 @@ form.onsubmit=async e=>{
  try{
  await api('reservas/'+id,{fecha:t,nombre,telefono,tema,ocupado:true})
  form.hidden=true;form.reset();list.replaceChildren();el('title').textContent='Reunión reservada'
- status.textContent=fmt.format(t)+'. Guarda la cita y coordina los detalles con Jesús por WhatsApp.'
+ status.textContent=fmt.format(t)+'. Guarda la cita y coordina los detalles por WhatsApp.'
  const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ParalelVR//Agenda//ES','BEGIN:VEVENT','UID:'+id+'@paralelvr.space','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(t),'DTEND:'+stamp(t+1800000),'SUMMARY:Reunión con ParalelVR','END:VEVENT','END:VCALENDAR',''].join('\r\n')
  const a=el('cal');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='ParalelVR.ics';a.hidden=false
- el('chat').href='https://wa.me/51912576685?text='+encodeURIComponent('Hola Jesús, reservé una reunión para el '+fmt.format(t)+'. ¿Coordinamos los detalles?')
+ el('chat').href='https://wa.me/51912576685?text='+encodeURIComponent('Hola, reservé una reunión para el '+fmt.format(t)+'. ¿Coordinamos los detalles?')
  }catch(err){
  await refresh();status.textContent=err.message==='401'||err.message==='403'?'El horario ya no está disponible. Elige otro o escríbenos.':'No pudimos verificar tu reserva. Antes de repetirla, consulta por WhatsApp.'
  }finally{busy=false;form.querySelector('button').disabled=false;status.scrollIntoView({block:'center'})}
