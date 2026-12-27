@@ -38,3 +38,17 @@
 .pv-goals button[aria-pressed=true]{color:var(--bg);background:var(--cyan)}
 .pv-extra{padding:30px;background:var(--panel);border-radius:24px}.pv-extra a{color:var(--cyan);text-decoration:underline}
 @media(max-width:740px){.pv-intro,.pv-packs{grid-template-columns:1fr;gap:12px}.pv-intro{padding-block:20px}.pv-intro img{height:175px}.pv-pack{padding:17px;gap:6px}.pv-intro p:not(.eyebrow),.pv-extra p{font-size:1rem}.pv-extra{padding:20px}}
+
+/* Muestras breves del catálogo */
+.game-card .game-top{margin-bottom:12px}
+.pv-scene,.pv-stage{width:100%;height:auto;aspect-ratio:360/168;border-radius:13px;margin-bottom:16px}
+.pv-try,.pv-stage button{border:1px solid currentColor;color:#65f6de;background:#101936;border-radius:12px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700;min-height:44px}
+.pv-try{margin-bottom:14px}
+.motion .pv-try{color:var(--lime)}
+.pv-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative;background:#101936;overflow:hidden}
+.pv-stage button{font-size:1.4rem}
+.pv-stage button:disabled{color:#101936;background:#65f6de}
+.pv-stage input{position:absolute;width:100%;bottom:0;height:44px;accent-color:#c3fa59;cursor:ew-resize;margin:0}
+.pv-stage span{position:absolute;transform:translateX(-50%);font-size:26px;color:#c3fa59}
+.pv-help{display:block;color:#e5f3ff;font-size:.88rem;line-height:1.45;margin-bottom:12px}
+.pv-scene[hidden]{display:none}

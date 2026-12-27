@@ -108,3 +108,66 @@ if (form) {
   form.addEventListener('submit', event => { event.preventDefault(); if (form.reportValidity()) requestLink.click(); });
   updateMessage();
 }
+
+document.querySelectorAll('.pv-try').forEach(toggle=>{
+  const poster=toggle.previousElementSibling, label=toggle.textContent;
+  let cleanup=()=>{};
+  toggle.addEventListener('click',()=>{
+    if(poster.hidden){cleanup();return}
+    const stage=document.createElement('div'),help=document.createElement('small');
+    stage.className='pv-stage';help.className='pv-help';help.setAttribute('role','status');
+    poster.hidden=true;poster.after(stage,help);toggle.textContent='Cerrar muestra';
+    toggle.setAttribute('aria-expanded','true');
+    let timer;
+    cleanup=()=>{
+      clearTimeout(timer);stage.remove();help.remove();poster.hidden=false;
+      toggle.textContent=label;toggle.setAttribute('aria-expanded','false');
+    };
+    if(toggle.dataset.demo==='memoria'){
+      help.textContent='Toca dos tarjetas iguales. En tu evento pueden mostrar fotos de tus productos.';
+      const deck=['◆','●','★','◆','●','★'];
+      for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+      let first,locked=false,pairs=0;
+      deck.forEach((symbol,i)=>{
+        const card=document.createElement('button');card.type='button';
+        function hide(){card.textContent='?';card.setAttribute('aria-label','Tarjeta '+(i+1))}
+        hide();stage.append(card);
+        card.onclick=()=>{
+          if(locked||first===card)return;
+          card.textContent=symbol;card.removeAttribute('aria-label');
+          if(!first){first=card;return}
+          if(first.textContent===symbol){
+            first.disabled=card.disabled=true;first=null;
+            help.textContent=++pairs===3?'¡Completaste las tres parejas!':'¡Pareja! Sigue buscando.';
+          }else{
+            locked=true;timer=setTimeout(()=>{first.textContent='?';first.setAttribute('aria-label','Tarjeta '+(Array.from(stage.children).indexOf(first)+1));hide();first=null;locked=false},800);
+          }
+        };
+      });
+      stage.firstChild.focus({preventScroll:true});
+    }else{
+      stage.innerHTML='<span style="bottom:43px">🤖</span><span style="bottom:66%;left:80%">★</span><input type="range" value="50" aria-label="Mover el avatar debajo de la estrella">';
+      const [player,star,slider]=stage.children;
+      let score=0;
+      help.textContent='Desliza la barra para atrapar tres estrellas. En el evento, una cámara sigue tu cuerpo.';
+      slider.oninput=()=>{
+        const x=7+.86*Number(slider.value);player.style.left=x+'%';
+        if(Math.abs(x-parseFloat(star.style.left))<7){
+          score++;
+          if(score===3){star.hidden=true;slider.disabled=true;help.textContent='¡Tres de tres! En el evento juegas moviendo el cuerpo, sin mandos.';return}
+          star.style.left=(score===1?20:70)+'%';help.textContent=score+' de 3. Mueve el personaje hacia la estrella.';
+        }
+      };
+      slider.oninput();slider.focus({preventScroll:true});
+    }
+  });
+});
+document.querySelectorAll('[data-preview]').forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  category=goal='all';search.value='';filterCards();
+  const card=document.getElementById(link.dataset.preview);
+  const button=card.querySelector('.pv-try');
+  if(button.getAttribute('aria-expanded')==='false')button.click();
+  card.scrollIntoView({block:'center'});
+}));
