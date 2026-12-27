@@ -171,3 +171,26 @@ document.querySelectorAll('[data-preview]').forEach(link=>link.addEventListener(
   if(button.getAttribute('aria-expanded')==='false')button.click();
   card.scrollIntoView({block:'center'});
 }));
+
+if(document.querySelector('[data-film]')){
+  const modal=document.createElement('dialog');
+  modal.className='field-dialog';
+  modal.setAttribute('aria-labelledby','film-label');
+  modal.innerHTML='<header><strong id="film-label"></strong><button type="button" class="film-play">Cerrar ×</button></header><video controls muted playsinline preload="none"></video><p hidden>El video no se pudo cargar. Vuelve a intentarlo.</p>';
+  document.body.append(modal);
+  const player=modal.querySelector('video'), error=modal.querySelector('p');
+  modal.querySelector('button').onclick=()=>modal.close();
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+  modal.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load()});
+  player.onerror=()=>{if(modal.open)error.hidden=false};
+  for(const open of document.querySelectorAll('[data-film]')){
+    open.setAttribute('aria-haspopup','dialog');
+    open.onclick=()=>{
+      modal.querySelector('strong').textContent=open.getAttribute('aria-label').replace('Ver video de ','');
+      error.hidden=true;
+      player.src='/assets/eventos/'+open.dataset.film+'.mp4';
+      modal.showModal();
+      player.play().catch(()=>{});
+    };
+  }
+}

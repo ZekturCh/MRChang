@@ -52,3 +52,63 @@
 .pv-stage span{position:absolute;transform:translateX(-50%);font-size:26px;color:#c3fa59}
 .pv-help{display:block;color:#e5f3ff;font-size:.88rem;line-height:1.45;margin-bottom:12px}
 .pv-scene[hidden]{display:none}
+
+/* Eventos de ParalelVR */
+.hero-copy .pv-headline{font-size:clamp(2rem,4.45vw,4.6rem);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.pv-headline .accent{display:block}
+.hero-visual.field-cover figcaption,.field-strip,.field-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hero-visual.field-cover figcaption{font-size:.84rem;color:white;line-height:1.35;padding:12px 16px}
+.field-cover figcaption>span{flex:1;min-width:95px}
+.field-cover>img,.field-photo img,.format-card img{object-position:center 49%}
+.film-play{border:1px solid #ffffff63;border-radius:40px;background:#090e18ee;color:white;min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 .81rem/1.2 Montserrat,sans-serif;cursor:pointer}
+.film-play span{color:var(--cyan)}
+.film-play:hover,.film-play:focus-visible{border-color:var(--cyan);color:var(--cyan)}
+.field{padding-top:60px;scroll-margin-top:70px}
+.field-title{margin-bottom:28px}
+.field-title h2,.field-info h3,.field-info p{margin:0}
+.field-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.field-item{background:var(--panel);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.field-photo{position:relative;overflow:hidden;isolation:isolate;background:#101926}
+.field-photo:not(.pv-scene){aspect-ratio:4/5}
+.field-photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.field-photo .film-play{position:absolute;bottom:14px;left:14px;z-index:1}
+.field-info{padding:24px}
+.field-info strong{color:var(--cyan);text-transform:uppercase;font-size:.76rem;letter-spacing:.14em}
+.motion .field-info strong{color:var(--lime)}
+.vr .field-info strong{color:var(--purple)}
+.field-info h3{font-size:1.4rem;margin:10px 0}
+.field-info p{font-size:.94rem;line-height:1.55}
+.field-strip{margin:0 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-right:20px}
+.field-strip img{width:150px;height:104px;object-fit:cover}
+.field-strip strong{flex:1;min-width:130px;font-size:.96rem}
+.pv-scene.field-photo{aspect-ratio:4/3;flex:none}
+.field-dialog{background:var(--bg);color:var(--ink);border:1px solid #ffffff42;border-radius:22px;padding:12px;width:min(94vw,780px);max-height:94dvh;margin:auto}
+.field-dialog::backdrop{background:#030713eb;backdrop-filter:blur(7px)}
+.field-dialog video{background:#040609;display:block;width:100%;height:min(68dvh,680px);object-fit:contain;border-radius:14px}
+.field-dialog header{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px;gap:10px;font-size:.85rem}
+body:has(.field-dialog[open]){overflow:hidden}
+@media(max-width:760px){
+.field-list{grid-template-columns:1fr}
+.field-photo:not(.pv-scene){aspect-ratio:1/1}
+.field-info{padding:18px}
+.field-strip{padding:12px;gap:10px}
+.field-strip img{width:88px;height:92px;border-radius:10px}
+.field-strip .film-play{width:100%}
+.hero-visual.field-cover figcaption{bottom:10px;left:10px;right:10px;padding:10px;font-size:.77rem}
+.hero-copy .pv-headline{font-size:clamp(1.85rem,9vw,3.4rem)}
+}
+
+@media(max-width:760px){
+ .hero:has(.field-cover){padding:28px 0}
+ .hero-grid:has(.field-cover){gap:16px}
+ .hero-grid:has(.field-cover) .hero-copy{display:contents}
+ .hero-grid:has(.field-cover) .eyebrow{margin:0;order:0}
+ .hero-grid:has(.field-cover) .pv-headline{order:1;margin:0}
+ .field-cover.hero-visual{order:2;height:clamp(245px,76vw,370px)}
+ .hero-grid:has(.field-cover) .hero-description{order:3;margin:0;font-size:1rem;line-height:1.5}
+ .hero-grid:has(.field-cover) .actions{order:4;gap:8px}
+ .hero-grid:has(.field-cover) .actions .button{flex:1;min-width:138px;font-size:.77rem;padding:11px 9px;text-align:center;line-height:1.3}
+ .hero-grid:has(.field-cover) .hero-copy>p:not([class]){order:5;margin:0!important}
+ .hero-grid:has(.field-cover) .hero-note{display:none}
+}
+@media(min-width:761px) and (max-width:1140px){.site-nav{gap:13px;font-size:.78rem}}
