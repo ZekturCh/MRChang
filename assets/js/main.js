@@ -44,10 +44,12 @@ if (form) {
   const agency = form.elements.namedItem('tipo');
   const quoteTitle = document.getElementById('quote-title');
   const quoteDetail = document.getElementById('quote-detail');
-  const packages = { touch: { price: 'S/ 1,500 + IGV', label: 'Touch', note: 'Pantalla de 55 pulgadas y movilidad en zona de cobertura de Lima. Hasta 4 horas con operador o hasta 8 horas sin operador. Día adicional de pantalla S/ 650 + IGV. Internet en vivo aparte si no lo proporciona el cliente.' }, motion: { price: 'S/ 1,900 + IGV', label: 'Movimiento', note: 'Configuración básica; duración y montaje por confirmar.' }, vr: { price: 'S/ 2,500 + IGV', label: 'VR', note: 'Configuración base; duración y montaje por confirmar.' } };
+  const packages = { touch: { price: 'S/ 1,500 + IGV', label: 'Touch', note: 'Pantalla de 55 pulgadas y movilidad en zona de cobertura de Lima. Hasta 4 horas con operador o hasta 8 horas sin operador. Día adicional de pantalla S/ 650 + IGV. Internet en vivo aparte si no lo proporciona el cliente.' }, motion: { price: 'S/ 1,900 + IGV', label: 'Movimiento', note: 'Configuración básica; duración y montaje por confirmar.' }, vr: { price: 'S/ 2,500 + IGV', label: 'VR', note: 'Hasta 4 horas con operador. Montaje por confirmar.' } };
   const second=form.elements.namedItem('segundo');
   const modeSelect=form.elements.namedItem('modalidad');
   if(second)for(const opt of game.options)if(opt.dataset.format==='touch')second.add(new Option(opt.textContent,opt.value));
+  const motionExtra=form.elements.namedItem('extraMotion');
+  if(motionExtra&&['pantalla','panel'].includes(params.get('extra')))motionExtra.value=params.get('extra');
   function updateQuote() {
     const selected = game.selectedOptions[0];
     const pack = selected && packages[selected.dataset.format];
@@ -60,16 +62,31 @@ if (form) {
       for(const item of second.options)item.disabled=!!item.value&&item.value===game.value;
     }
     if(!touch&&modeSelect)modeSelect.selectedIndex=0;
+    const motion=selected?.dataset.format==='motion';
+    if(motionExtra){
+      document.getElementById('extra-motion').hidden=!motion;
+      if(!motion)motionExtra.value='base';
+      if(selected?.value==='luces-led')motionExtra.value='panel';
+      motionExtra.disabled=selected?.value==='luces-led';
+    }
     if (!pack) { quoteTitle.textContent = 'Elige una experiencia'; quoteDetail.textContent = 'Puedes consultar disponibilidad directamente por WhatsApp.'; return; }
-    if (selected.value === 'luces-led') { quoteTitle.textContent = 'Instalación LED · Cotización por alcance'; quoteDetail.textContent = 'Definimos luces, espacio, montaje y operación según tu activación.'; return; }
+    if(motion){
+      const opt=motionExtra?.value||'base';
+      const price={base:'1,900',pantalla:'3,000',panel:'2,750'}[opt];
+      quoteTitle.textContent='Motion · S/ '+price+' + IGV por jornada';
+      const detail={base:'Pantalla de 65 pulgadas horizontal o vertical.',pantalla:'Incluye el adicional de S/ 1,100 + IGV por la pantalla LED de 1,50 × 2 m.',panel:'Incluye el adicional de S/ 850 + IGV por el panel decorativo de luces de aproximadamente 4 × 2 m.'}[opt];
+      quoteDetail.textContent='Un juego con adaptación visual, laptop, cámara y operador hasta 4 horas. '+detail+' Usar menos horas no reduce el precio. Confirmamos el espacio y cotizamos extensiones por separado.'+(game.value==='luces-led'?' Falta definir el juego base.':'');
+      return;
+    }
     const extended=touch&&modeSelect?.value==='ampliado';
     quoteTitle.textContent = extended?'Touch · S/ 1,700 + IGV por una jornada, sujeto a revisión':pack.label + ' · Paquete base ' + pack.price;
-    quoteDetail.textContent = 'Juego de catálogo, adaptación visual, equipos y pantalla. ' + (selected.dataset.format==='touch'?'':'Incluye operador. ') + (touch?'Hasta dos juegos en la misma pantalla y jornada. ':'') + (extended?'Incluye S/ 200 + IGV por ampliar el operador a 8 horas si el juego lo permite. Día adicional de la misma pantalla S/ 650 + IGV, solo alquiler.':pack.note) + ' Confirmamos alcance, logística y disponibilidad antes de reservar.';
+    quoteDetail.textContent = 'Juego de catálogo, adaptación visual, equipos y pantalla. ' + (selected.dataset.format==='touch'?'':'Incluye operador. ') + (touch?'Hasta dos juegos en la misma pantalla y jornada. ':'') + (extended?'Incluye S/ 200 + IGV por ampliar el operador a 8 horas si el juego lo permite. Día adicional de la misma pantalla S/ 650 + IGV, solo alquiler.':pack.note) + ' Usar menos horas no reduce el precio. Confirmamos alcance, logística y disponibilidad antes de reservar.';
   }
   const requested = params.get('juego');
   if (requested && Array.from(game.options).some(option => option.value === requested)) game.value = requested;
   else if (category !== 'all') { const option = Array.from(game.options).find(item => item.dataset.format === category); if (option) game.value = option.value; }
   if (params.get('agencia') === 'si') agency.value = 'Agencia / productora';
+  motionExtra?.addEventListener('change',updateQuote);
   game.addEventListener('change', updateQuote);
   modeSelect?.addEventListener('change',updateQuote);
   updateQuote();
@@ -82,7 +99,7 @@ if (form) {
     const selectedDate = date.value;
     const readableDate = selectedDate ? selectedDate.split('-').reverse().join('/') : 'Por confirmar';
     const city = form.elements.namedItem('ciudad').value.trim() || 'Por confirmar';
-    const text = ['Hola ParalelVR, quiero consultar disponibilidad y cotización.', 'Experiencia: ' + selected.textContent, 'Fecha: ' + readableDate, 'Ciudad: ' + city, 'Cliente: ' + agency.value, quoteTitle.textContent, ...(selected.dataset.format==='touch'&&form.elements.modalidad?['Modalidad Touch: '+modeSelect.selectedOptions[0].textContent,...(second?.value?['Segundo juego incluido: '+second.selectedOptions[0].textContent]:[])]:[]), 'Quiero confirmar personalización, montaje y precio final para reservar.'].join('\n');
+    const text = ['Hola ParalelVR, quiero consultar disponibilidad y cotización.', 'Experiencia: ' + selected.textContent, 'Fecha: ' + readableDate, 'Ciudad: ' + city, 'Cliente: ' + agency.value, quoteTitle.textContent, ...(selected.dataset.format==='motion'&&motionExtra?['Configuración Motion: '+motionExtra.selectedOptions[0].textContent,...(game.value==='luces-led'?['Juego base por definir']:[])]:[]), ...(selected.dataset.format==='touch'&&form.elements.modalidad?['Modalidad Touch: '+modeSelect.selectedOptions[0].textContent,...(second?.value?['Segundo juego incluido: '+second.selectedOptions[0].textContent]:[])]:[]), 'Quiero confirmar personalización, montaje y precio final para reservar.'].join('\n');
     requestLink.href = 'https://wa.me/51912576685?text=' + encodeURIComponent(text);
   }
   form.addEventListener('input', updateMessage);
