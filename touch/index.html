@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111c">
+  <title>ParalelVR | Juegos touch</title>
+  <link rel="icon" href="assets/paralel-isotipo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="engines.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="ranking.js"></script><script defer src="firestore.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" id="brand-home" aria-label="ParalelVR: volver a los juegos">
+      <img src="assets/paralel-isotipo.png" alt="" width="48" height="48">
+      <span>Paralel <b>VR</b><small>ENTERTAINMENT TECHNOLOGY</small></span>
+    </button>
+    <div class="header-right">
+      <span class="collection"><i></i> COLECCIÓN TOUCH</span>
+      <button class="utility" id="sound-button" aria-pressed="false">Sonido apagado</button>
+      <button class="utility" id="capture-button" aria-pressed="false">Modo captura</button>
+      <button class="utility" id="fullscreen-button">Pantalla completa</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script>if(location.protocol==='file:')document.documentElement.dataset.local='true';</script>
+</body>
+</html>
+
+
